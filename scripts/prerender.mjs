@@ -131,3 +131,6 @@ ${pages
 `;
 fs.writeFileSync(path.join(dist, 'sitemap.xml'), sitemap);
 console.log(`wrote dist/sitemap.xml (${pages.length - 1} pages, lastmod ${buildDate})`);
+
+// Safeguard: exit once all files are written (React 19's renderToReadableStream once left Node running; prerender does not).
+process.exit(0);
