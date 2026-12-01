@@ -9,7 +9,7 @@ const Projects = () => (
         id="projects-heading"
         eyebrow="02 · Work"
         title="Selected projects"
-        intro="Tools for support workflows and AI-assisted guidance."
+        intro="Internal tools that automate support workflows, built on Google Apps Script with Salesforce and Google Workspace and developed with the help of Gemini and other LLM tools, plus AI-assisted guidance with Gemini."
       />
 
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">

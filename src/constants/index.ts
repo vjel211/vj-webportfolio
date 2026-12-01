@@ -2,7 +2,19 @@
 
 /** Names of the site's icons (Heroicons, mapped in components/Icon). */
 export type IconName =
-  'agent' | 'ai' | 'award' | 'badge' | 'cloud' | 'code' | 'dashboard' | 'education' | 'platform' | 'support';
+  | 'agent'
+  | 'ai'
+  | 'award'
+  | 'badge'
+  | 'cloud'
+  | 'code'
+  | 'dashboard'
+  | 'duplicate'
+  | 'education'
+  | 'escalation'
+  | 'platform'
+  | 'support'
+  | 'survey';
 
 export interface PersonalInfo {
   name: string;
@@ -231,9 +243,10 @@ export const skillCategories: SkillCategory[] = [
   },
   {
     title: 'Platforms / Systems',
-    resumeSkills: ['Meta Commerce', 'Shopify', 'ATM systems', 'ITSM'],
+    resumeSkills: ['Salesforce', 'Meta Commerce', 'Shopify', 'ATM systems', 'ITSM'],
     icon: 'platform',
     skills: [
+      'Salesforce (CRM)',
       'Meta Commerce (Shops, Catalog, Dynamic Ads)',
       'Shopify Integration',
       'ATM Hardware, Software & Network Systems',
@@ -244,9 +257,23 @@ export const skillCategories: SkillCategory[] = [
   },
   {
     title: 'Development & Automation',
-    resumeSkills: ['React', 'Firebase', 'Node.js', 'Apps Script', 'Gemini API'],
+    resumeSkills: [
+      'Apps Script',
+      'Salesforce integration',
+      'Google Chat API & webhooks',
+      'React',
+      'Firebase',
+      'Gemini API',
+    ],
     icon: 'code',
-    skills: ['React & Tailwind CSS', 'Firebase & Node.js', 'Google Apps Script', 'Gemini API Integrations'],
+    skills: [
+      'Google Apps Script',
+      'Salesforce Integration',
+      'Google Chat API & Webhooks',
+      'React & Tailwind CSS',
+      'Firebase & Node.js',
+      'Gemini API Integrations',
+    ],
   },
 ];
 
@@ -326,6 +353,86 @@ export const projects: ProjectItem[] = [
     ],
     techStack: ['Gemini API', 'Google Apps Script', 'Google Workspace'],
     status: 'Beta / Innovation Phase',
+  },
+  {
+    icon: 'escalation',
+    title: 'Escalation Bot',
+    resumeSummary:
+      'Apps Script bot that alerts a Google Chat space (Chat API and webhooks) when a new Salesforce escalation arrives. Built with Gemini-assisted development.',
+    problem:
+      'Escalated cases need fast attention, but a new escalation in Salesforce can sit unnoticed until someone checks the queue.',
+    evidenceNote: 'Internal tool. Source code and screenshots are not public; measured outcomes are not published.',
+    description:
+      'An internal bot that watches Salesforce for incoming escalations and notifies the support team in their Google Chat space. Developed with the help of Gemini and other LLM tools.',
+    highlights: [
+      'Detects newly escalated cases in Salesforce',
+      'Posts an alert to the team’s Google Chat space through the Google Chat API and webhooks',
+      'Runs on Google Apps Script, with no separate server to maintain',
+      'Connects Salesforce (CRM) with Google Workspace',
+    ],
+    techStack: [
+      'Google Apps Script',
+      'Salesforce',
+      'Google Chat API',
+      'Webhooks',
+      'Google Workspace',
+      'Google Cloud',
+      'Gemini (AI-assisted dev)',
+    ],
+    status: 'Internal Tool',
+  },
+  {
+    icon: 'duplicate',
+    title: 'Duplicate Bot',
+    resumeSummary:
+      'Apps Script bot that flags incoming Salesforce cases that may duplicate active cases, via the Google Chat API and webhooks. Built with Gemini-assisted development.',
+    problem: 'Duplicate cases split work across agents and risk inconsistent replies to the same customer issue.',
+    evidenceNote: 'Internal tool. Source code and screenshots are not public; measured outcomes are not published.',
+    description:
+      'An internal bot that checks each incoming case against ongoing and active cases in Salesforce and flags possible duplicates in Google Chat. Developed with the help of Gemini and other LLM tools.',
+    highlights: [
+      'Compares incoming cases with ongoing and active cases in Salesforce',
+      'Notifies the team’s Google Chat space through the Google Chat API and webhooks',
+      'Lets agents review and link related cases before work is split',
+      'Built on Google Apps Script and integrated with Google Workspace',
+    ],
+    techStack: [
+      'Google Apps Script',
+      'Salesforce',
+      'Google Chat API',
+      'Webhooks',
+      'Google Workspace',
+      'Google Cloud',
+      'Gemini (AI-assisted dev)',
+    ],
+    status: 'Internal Tool',
+  },
+  {
+    icon: 'survey',
+    title: 'Survey Bot',
+    resumeSummary:
+      'Apps Script bot that shares passing customer surveys on closed Salesforce cases in Google Chat via the Chat API and webhooks; extensible to other KPIs. Built with Gemini-assisted development.',
+    problem:
+      'Positive customer feedback arrives after a case closes and is easy to miss, so wins and success metrics go unseen by the team.',
+    evidenceNote: 'Internal tool. Source code and screenshots are not public; measured outcomes are not published.',
+    description:
+      'An internal bot that notifies the team’s Google Chat space when a closed Salesforce case receives a passing customer survey. Developed with the help of Gemini and other LLM tools.',
+    highlights: [
+      'Detects passing customer surveys on closed Salesforce cases',
+      'Shares them in the team’s Google Chat space through the Google Chat API and webhooks',
+      'Designed to extend to other success metrics and KPIs',
+      'Built on Google Apps Script and integrated with Google Workspace',
+    ],
+    techStack: [
+      'Google Apps Script',
+      'Salesforce',
+      'Google Chat API',
+      'Webhooks',
+      'Google Workspace',
+      'Google Cloud',
+      'Gemini (AI-assisted dev)',
+    ],
+    status: 'Internal Tool',
   },
 ];
 

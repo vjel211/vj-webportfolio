@@ -1,5 +1,8 @@
 import {
   AcademicCapIcon,
+  BellAlertIcon,
+  ClipboardDocumentCheckIcon,
+  DocumentDuplicateIcon,
   CheckBadgeIcon,
   CloudIcon,
   CodeBracketIcon,
@@ -21,9 +24,12 @@ const icons: Record<IconName, typeof CloudIcon> = {
   cloud: CloudIcon,
   code: CodeBracketIcon,
   dashboard: PresentationChartLineIcon,
+  duplicate: DocumentDuplicateIcon,
   education: AcademicCapIcon,
+  escalation: BellAlertIcon,
   platform: ServerStackIcon,
   support: WrenchScrewdriverIcon,
+  survey: ClipboardDocumentCheckIcon,
 };
 
 interface IconProps {
