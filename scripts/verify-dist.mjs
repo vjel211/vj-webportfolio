@@ -72,5 +72,5 @@ if (failures.length) {
   process.exit(1);
 }
 console.log('verify-dist: all pages, metadata, sitemap and icons look correct');
-// Exit explicitly: importing the SSR bundle can leave an idle React handle open (seen with React 19).
+// Safeguard: exit explicitly in case the imported SSR bundle leaves an idle handle open.
 process.exit(0);
