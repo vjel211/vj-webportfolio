@@ -1,6 +1,5 @@
 import { lazy, Suspense } from 'react';
 import { Routes, Route, Link } from 'react-router-dom';
-import { MotionConfig } from 'framer-motion';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import About from './components/About';
@@ -34,26 +33,41 @@ const Portfolio = () => (
 );
 
 const NotFound = () => (
-  <main id="main-content" tabIndex={-1} className="min-h-screen flex flex-col items-center justify-center p-6 text-center gap-6">
+  <main
+    id="main-content"
+    tabIndex={-1}
+    className="min-h-screen flex flex-col items-center justify-center p-6 text-center gap-6"
+  >
     <h1 className="text-4xl font-bold">Page not found</h1>
     <p>This address does not match a page in the portfolio.</p>
-    <Link to="/" className="btn btn-primary">Back to portfolio</Link>
+    <Link to="/" className="btn btn-primary">
+      Back to portfolio
+    </Link>
   </main>
 );
 
 /** Router-agnostic app shell: wrapped by BrowserRouter in the browser and StaticRouter when pre-rendering. */
 const AppRoutes = () => (
-  <MotionConfig reducedMotion="user">
-    <a className="skip-link" href="#main-content">Skip to content</a>
+  <>
+    <a className="skip-link" href="#main-content">
+      Skip to content
+    </a>
     <RouteEffects />
-    <Suspense fallback={<main id="main-content" className="min-h-screen p-8" aria-busy="true">Loading page…</main>}>
+    <Suspense
+      fallback={
+        <main id="main-content" className="min-h-screen p-8" aria-busy="true">
+          Loading page…
+        </main>
+      }
+    >
       <Routes>
-        <Route path="/" element={<Portfolio />} />
-        <Route path="/resume" element={<Resume />} />
-        <Route path="/cv" element={<CV />} />
+        {/* Case-sensitive to match Firebase, which serves 404.html for /Resume. */}
+        <Route caseSensitive path="/" element={<Portfolio />} />
+        <Route caseSensitive path="/resume" element={<Resume />} />
+        <Route caseSensitive path="/cv" element={<CV />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
     </Suspense>
-  </MotionConfig>
+  </>
 );
 export default AppRoutes;

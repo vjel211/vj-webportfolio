@@ -1,15 +1,18 @@
 // Pre-renders each route into static HTML after `vite build` and the SSR build.
-// Output: dist/index.html, dist/resume.html, dist/cv.html, dist/404.html (Firebase cleanUrls serves /resume, /cv).
+// Output: dist/index.html, resume.html, cv.html, 404.html and sitemap.xml (Firebase cleanUrls serves /resume, /cv).
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const dist = path.join(root, 'dist');
-const { render, metaFor, personJsonLd, SITE_ORIGIN } = await import(pathToFileURL(path.join(root, 'dist-ssr', 'entry-server.js')).href);
+const { render, metaFor, structuredData, SITE_ORIGIN } = await import(
+  pathToFileURL(path.join(root, 'dist-ssr', 'entry-server.js')).href
+);
 
 const template = fs.readFileSync(path.join(dist, 'index.html'), 'utf8');
 const manifest = JSON.parse(fs.readFileSync(path.join(dist, '.vite', 'manifest.json'), 'utf8'));
+const buildDate = new Date().toISOString().slice(0, 10);
 
 const pages = [
   { url: '/', file: 'index.html' },
@@ -20,6 +23,34 @@ const pages = [
 
 const escapeAttr = value => value.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 const escapeText = value => value.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+
+/** Matches a whole <tag ...> whose `attr` equals `value`, whatever the attribute order or whitespace. */
+const tagPattern = (tag, attr, value, flags = '') =>
+  new RegExp(`<${tag}\\b[^>]*\\b${attr}\\s*=\\s*"${value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}"[^>]*>`, flags);
+
+/** Sets one attribute on exactly one matching tag; throws if the tag is missing so a template change can't fail silently. */
+function setAttr(html, tag, matchAttr, matchValue, attr, newValue) {
+  const pattern = tagPattern(tag, matchAttr, matchValue);
+  if (!pattern.test(html)) throw new Error(`prerender: <${tag} ${matchAttr}="${matchValue}"> not found in index.html`);
+  return html.replace(pattern, element => {
+    const attrPattern = new RegExp(`(\\b${attr}\\s*=\\s*")[^"]*(")`);
+    if (!attrPattern.test(element))
+      throw new Error(`prerender: ${attr} missing on <${tag} ${matchAttr}="${matchValue}">`);
+    return element.replace(attrPattern, (_, open, close) => `${open}${escapeAttr(newValue)}${close}`);
+  });
+}
+
+/** Removes every matching tag; throws if none were present. */
+function removeTag(html, tag, matchAttr, matchValue) {
+  const pattern = tagPattern(tag, matchAttr, matchValue, 'g');
+  if (!pattern.test(html)) throw new Error(`prerender: <${tag} ${matchAttr}="${matchValue}"> not found in index.html`);
+  return html.replace(new RegExp(`\\s*${pattern.source}`, 'g'), () => '');
+}
+
+function insertOrFail(html, marker, replacement, label) {
+  if (!html.includes(marker)) throw new Error(`prerender: could not find ${label} in index.html`);
+  return html.replace(marker, () => replacement);
+}
 
 /** Collects the CSS and JS a lazily loaded route needs, so its first paint is styled. */
 function lazyAssets(key, seen = new Set()) {
@@ -35,13 +66,13 @@ function lazyAssets(key, seen = new Set()) {
   return result;
 }
 
-function replaceOrFail(html, pattern, replacement, label) {
-  const found = typeof pattern === 'string' ? html.includes(pattern) : pattern.test(html);
-  if (!found) throw new Error(`prerender: could not find ${label} in index.html`);
-  return html.replace(pattern, replacement);
-}
-
-const jsonLd = JSON.stringify(personJsonLd()).replace(/</g, '\\u003c');
+// Preload the Latin subset of the self-hosted variable font, which every page uses for its first paint.
+const fontFile = fs
+  .readdirSync(path.join(dist, 'assets'))
+  .find(file => /^inter-latin-wght-normal.*\.woff2$/.test(file));
+const fontPreload = fontFile
+  ? `  <link rel="preload" href="/assets/${fontFile}" as="font" type="font/woff2" crossorigin />\n`
+  : '';
 
 for (const page of pages) {
   const meta = metaFor(page.notFound ? '/__not-found__' : page.url);
@@ -49,33 +80,54 @@ for (const page of pages) {
   const appHtml = await render(page.url);
   let html = template;
 
-  html = replaceOrFail(html, /<title>[^<]*<\/title>/, `<title>${escapeText(meta.title)}</title>`, 'title');
-  html = replaceOrFail(html, /(<meta\s+name="description"\s+content=")[^"]*(")/, `$1${escapeAttr(meta.description)}$2`, 'description');
-  for (const property of ['og:title', 'twitter:title']) {
-    html = replaceOrFail(html, new RegExp(`(<meta (?:property|name)="${property}" content=")[^"]*(")`), `$1${escapeAttr(meta.title)}$2`, property);
-  }
-  for (const property of ['og:description', 'twitter:description']) {
-    html = replaceOrFail(html, new RegExp(`(<meta (?:property|name)="${property}"\\s+content=")[^"]*(")`), `$1${escapeAttr(meta.description)}$2`, property);
-  }
+  if (!/<title>[^<]*<\/title>/.test(html)) throw new Error('prerender: <title> not found in index.html');
+  html = html.replace(/<title>[^<]*<\/title>/, () => `<title>${escapeText(meta.title)}</title>`);
+  html = setAttr(html, 'meta', 'name', 'description', 'content', meta.description);
+  html = setAttr(html, 'meta', 'property', 'og:title', 'content', meta.title);
+  html = setAttr(html, 'meta', 'name', 'twitter:title', 'content', meta.title);
+  html = setAttr(html, 'meta', 'property', 'og:description', 'content', meta.description);
+  html = setAttr(html, 'meta', 'name', 'twitter:description', 'content', meta.description);
 
-  let head = '';
+  let head = fontPreload;
   if (page.notFound) {
-    html = html.replace(/\s*<link rel="canonical"[^>]*>/, '').replace(/\s*<meta (?:property|name)="(?:og|twitter):url"[^>]*>/g, '');
+    html = removeTag(html, 'link', 'rel', 'canonical');
+    html = removeTag(html, 'meta', 'property', 'og:url');
+    html = removeTag(html, 'meta', 'name', 'twitter:url');
     head += '  <meta name="robots" content="noindex" />\n';
   } else {
-    html = replaceOrFail(html, /(<link rel="canonical" href=")[^"]*(")/, `$1${canonical}$2`, 'canonical');
-    html = html.replace(/(<meta (?:property|name)="(?:og|twitter):url" content=")[^"]*(")/g, `$1${canonical}$2`);
+    html = setAttr(html, 'link', 'rel', 'canonical', 'href', canonical);
+    html = setAttr(html, 'meta', 'property', 'og:url', 'content', canonical);
+    html = setAttr(html, 'meta', 'name', 'twitter:url', 'content', canonical);
+    const jsonLd = JSON.stringify(structuredData(page.url)).replace(/</g, '\\u003c');
     head += `  <script type="application/ld+json">${jsonLd}</script>\n`;
   }
   if (page.lazyEntry) {
     const notInTemplate = file => !template.includes(`/${file}`);
     const { css, js } = lazyAssets(page.lazyEntry);
-    head += [...new Set(css)].filter(notInTemplate).map(file => `  <link rel="stylesheet" crossorigin href="/${file}" />\n`).join('');
-    head += [...new Set(js)].filter(notInTemplate).map(file => `  <link rel="modulepreload" crossorigin href="/${file}" />\n`).join('');
+    head += [...new Set(css)]
+      .filter(notInTemplate)
+      .map(file => `  <link rel="stylesheet" crossorigin href="/${file}" />\n`)
+      .join('');
+    head += [...new Set(js)]
+      .filter(notInTemplate)
+      .map(file => `  <link rel="modulepreload" crossorigin href="/${file}" />\n`)
+      .join('');
   }
-  html = replaceOrFail(html, '</head>', `${head}</head>`, '</head>');
-  html = replaceOrFail(html, '<div id="root"></div>', `<div id="root">${appHtml}</div>`, 'root element');
+  html = insertOrFail(html, '</head>', `${head}</head>`, '</head>');
+  html = insertOrFail(html, '<div id="root"></div>', `<div id="root">${appHtml}</div>`, 'root element');
 
   fs.writeFileSync(path.join(dist, page.file), html);
   console.log(`prerendered ${page.url.padEnd(8)} → dist/${page.file} (${(html.length / 1024).toFixed(1)} kB)`);
 }
+
+// The sitemap lists every indexable page, dated by this build.
+const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${pages
+  .filter(page => !page.notFound)
+  .map(page => `  <url>\n    <loc>${SITE_ORIGIN}${page.url}</loc>\n    <lastmod>${buildDate}</lastmod>\n  </url>`)
+  .join('\n')}
+</urlset>
+`;
+fs.writeFileSync(path.join(dist, 'sitemap.xml'), sitemap);
+console.log(`wrote dist/sitemap.xml (${pages.length - 1} pages, lastmod ${buildDate})`);

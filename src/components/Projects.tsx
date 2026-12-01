@@ -1,112 +1,90 @@
-import { motion } from 'framer-motion';
 import { projects } from '../constants';
 import GlassIcon from './GlassIcon';
 
-const Projects = () => {
-    return (
-        <section id="projects" tabIndex={-1} aria-labelledby="projects-heading" className="py-16 sm:py-20 bg-tertiary relative overflow-hidden">
-            {/* Background Decorative Elements */}
-            <div className="absolute top-0 right-0 w-96 h-96 bg-secondary/5 rounded-full blur-3xl -mr-48 -mt-48"></div>
-            <div className="absolute bottom-0 left-0 w-96 h-96 bg-purple-500/5 rounded-full blur-3xl -ml-48 -mb-48"></div>
+const Projects = () => (
+  <section
+    id="projects"
+    tabIndex={-1}
+    aria-labelledby="projects-heading"
+    className="relative overflow-hidden bg-tertiary py-16 sm:py-20"
+  >
+    {/* Decorative glows: radial gradients instead of blur filters, so nothing is re-blurred on scroll. */}
+    <div
+      aria-hidden="true"
+      className="absolute right-0 top-0 -mr-48 -mt-48 h-96 w-96 bg-[radial-gradient(circle,rgba(100,255,218,0.08),transparent_70%)]"
+    />
+    <div
+      aria-hidden="true"
+      className="absolute bottom-0 left-0 -mb-48 -ml-48 h-96 w-96 bg-[radial-gradient(circle,rgba(168,85,247,0.08),transparent_70%)]"
+    />
 
-            <div className="max-w-7xl mx-auto px-4 relative z-10">
-                <motion.div
-                    initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.5 }}
-                    viewport={{ once: true }}
-                >
-                    <div className="mb-16 text-center">
-                        <h2 id="projects-heading" className="section-title inline-block">Selected Projects</h2>
-                        <p className="text-textSecondary max-w-2xl mx-auto mt-4">
-                            Tools for support workflows and AI-assisted guidance
-                        </p>
-                    </div>
+    <div className="container-page relative z-10">
+      <div className="reveal mb-16 text-center">
+        <h2 id="projects-heading" className="section-title">
+          Selected Projects
+        </h2>
+        <p className="mx-auto mt-4 max-w-2xl text-textSecondary">
+          Tools for support workflows and AI-assisted guidance
+        </p>
+      </div>
 
-                    <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-                        {projects.map((project, index) => (
-                            <motion.div
-                                key={index}
-                                initial={{ opacity: 0, scale: 0.95 }}
-                                whileInView={{ opacity: 1, scale: 1 }}
-                                transition={{ duration: 0.5, delay: index * 0.1 }}
-                                viewport={{ once: true }}
-                                className="glass-card group overflow-hidden rounded-2xl border border-white/5 hover:border-secondary/30 transition-all duration-500"
-                            >
-                                {/* Visual Header */}
-                                <div className="h-32 bg-primary/40 relative overflow-hidden border-b border-white/5">
-                                    <div className="absolute inset-0 bg-gradient-to-br from-secondary/10 to-transparent group-hover:scale-110 transition-transform duration-700"></div>
-
-                                    {/* Floating Icon Layout */}
-                                    <div className="absolute inset-0 flex items-center justify-center">
-                                        <div className="relative">
-                                            <div className="absolute inset-0 bg-secondary/20 blur-2xl rounded-full scale-150 group-hover:bg-secondary/40 transition-colors duration-500"></div>
-                                            <GlassIcon
-                                                name={project.icon}
-                                                size="lg"
-                                                className="relative z-10 drop-shadow-2xl group-hover:scale-110 transition-transform duration-500"
-                                            />
-                                        </div>
-                                    </div>
-
-                                    {/* Status Badge */}
-                                    <div className="absolute top-4 right-4 bg-primary/80 backdrop-blur-md border border-secondary/20 px-3 py-1 rounded-full">
-                                        <span className="text-xs font-bold text-secondary uppercase tracking-widest">
-                                            {project.status}
-                                        </span>
-                                    </div>
-                                </div>
-
-                                {/* Content */}
-                                <div className="p-5 sm:p-8">
-                                    <h3 className="text-2xl font-bold text-textPrimary mb-3 group-hover:text-secondary transition-colors">
-                                        {project.title}
-                                    </h3>
-                                    <p className="text-textSecondary mb-6 leading-relaxed">
-                                        {project.description}
-                                    </p>
-
-                                    <p className="text-textSecondary mb-5 leading-relaxed"><strong className="text-textPrimary">Problem: </strong>{project.problem}</p>
-                                    <div className="space-y-4">
-                                        <h4 className="text-xs font-bold uppercase tracking-widest text-textSecondary">Capabilities</h4>
-                                        <ul className="space-y-2">
-                                            {project.highlights.map((highlight, idx) => (
-                                                <motion.li
-                                                    key={idx}
-                                                    initial={{ opacity: 0, x: -10 }}
-                                                    whileInView={{ opacity: 1, x: 0 }}
-                                                    transition={{ delay: index * 0.1 + idx * 0.1 }}
-                                                    viewport={{ once: true }}
-                                                    className="flex gap-3 text-sm text-textSecondary"
-                                                >
-                                                    <span aria-hidden="true" className="text-secondary font-bold">▹</span>
-                                                    <span>{highlight}</span>
-                                                </motion.li>
-                                            ))}
-                                        </ul>
-                                    </div>
-
-                                    <p className="mt-6 text-sm text-textSecondary">{project.evidenceNote}</p>
-
-                                    {/* Tech Stack Footer */}
-                                    <div className="mt-8 pt-6 border-t border-white/5 flex flex-wrap gap-2">
-                                        {project.techStack.map((tech, i) => (
-                                            <span
-                                                key={i}
-                                                className="text-xs font-mono text-secondary px-2.5 py-1 rounded-md bg-secondary/5 border border-secondary/10"
-                                            >
-                                                {tech}
-                                            </span>
-                                        ))}
-                                    </div>
-                                </div>
-                            </motion.div>
-                        ))}
-                    </div>
-                </motion.div>
+      <div className="grid grid-cols-1 gap-8 lg:grid-cols-2">
+        {projects.map(project => (
+          <article
+            key={project.title}
+            className="glass-card reveal group overflow-hidden rounded-2xl border border-white/5 hover:border-secondary/30"
+          >
+            <div className="relative h-32 overflow-hidden border-b border-white/5 bg-primary/40">
+              <div className="absolute inset-0 bg-gradient-to-br from-secondary/10 to-transparent" />
+              <div className="absolute inset-0 flex items-center justify-start pl-6 sm:justify-center sm:pl-0">
+                <GlassIcon name={project.icon} size="lg" className="relative z-10" />
+              </div>
+              <div className="absolute right-4 top-4 rounded-full border border-secondary/20 bg-primary/90 px-3 py-1">
+                <span className="text-xs font-bold uppercase tracking-widest text-secondary">{project.status}</span>
+              </div>
             </div>
-        </section>
-    );
-};
+
+            <div className="p-5 sm:p-8">
+              <h3 className="mb-3 text-2xl font-bold text-textPrimary transition-colors group-hover:text-secondary">
+                {project.title}
+              </h3>
+              <p className="mb-6 leading-relaxed text-textSecondary">{project.description}</p>
+              <p className="mb-5 leading-relaxed text-textSecondary">
+                <strong className="text-textPrimary">Problem: </strong>
+                {project.problem}
+              </p>
+              <div className="space-y-4">
+                <h4 className="text-xs font-bold uppercase tracking-widest text-textSecondary">Capabilities</h4>
+                <ul className="space-y-2">
+                  {project.highlights.map(highlight => (
+                    <li key={highlight} className="flex gap-3 text-sm text-textSecondary">
+                      <span aria-hidden="true" className="font-bold text-secondary">
+                        ▹
+                      </span>
+                      <span>{highlight}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <p className="mt-6 text-sm text-textSecondary">{project.evidenceNote}</p>
+
+              <div className="mt-8 flex flex-wrap gap-2 border-t border-white/5 pt-6">
+                {project.techStack.map(tech => (
+                  <span
+                    key={tech}
+                    className="rounded-md border border-secondary/10 bg-secondary/5 px-2.5 py-1 font-mono text-xs text-secondary"
+                  >
+                    {tech}
+                  </span>
+                ))}
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+);
 
 export default Projects;

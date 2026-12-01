@@ -1,9 +1,18 @@
+/* Metric-matched fallback so text doesn't shift when Inter finishes loading. */
+@font-face {
+  font-family: 'Inter Fallback';
+  src: local('Arial');
+  ascent-override: 90.49%;
+  descent-override: 22.56%;
+  line-gap-override: 0%;
+  size-adjust: 107.06%;
+}
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 @layer base {
-
   html,
   body {
     @apply w-full m-0 p-0;
@@ -45,35 +54,99 @@
     @apply bg-clip-text text-transparent bg-gradient-to-r from-textPrimary via-secondary to-purple-400;
   }
 
-  .card-hover {
-    @apply transition-all duration-500 hover:scale-[1.02] hover:shadow-2xl hover:shadow-secondary/20 hover:border-secondary/30;
+  /* One shared page width and gutter for every section. */
+  .container-page {
+    @apply mx-auto w-full max-w-7xl px-6 sm:px-8;
   }
 
+  .card-hover {
+    @apply transition-[transform,box-shadow,border-color] duration-500 hover:scale-[1.02] hover:shadow-2xl hover:shadow-secondary/20 hover:border-secondary/30;
+  }
 
   .glass-card {
-    @apply relative overflow-hidden rounded-2xl border border-white/10 shadow-2xl transition-all duration-500;
-    background: linear-gradient(135deg,
-        rgba(255, 255, 255, 0.08) 0%,
-        rgba(255, 255, 255, 0.03) 100%);
-    backdrop-filter: blur(24px);
+    @apply relative overflow-hidden rounded-2xl border border-white/10 shadow-2xl transition-[transform,box-shadow,border-color] duration-500;
+    /* No backdrop-filter: the sections behind are near-solid, so a blur cost repaint time without being visible. */
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.03) 100%);
   }
 
   /* Premium Glass Shine */
   .glass-card::after {
-    content: "";
+    content: '';
     @apply absolute inset-0 pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-700;
     background: radial-gradient(circle at 50% -50%, rgba(100, 255, 218, 0.15) 0%, transparent 70%);
   }
 }
 
-
-:where(a, button, summary):focus-visible { outline: 3px solid #64ffda; outline-offset: 4px; }
-.career-page :where(a, button):focus-visible { outline-color: #08786c; }
-.skip-link { position: fixed; top: .5rem; left: .5rem; z-index: 100; padding: .75rem 1rem; background: #64ffda; color: #0a192f; transform: translateY(-200%); border-radius: .5rem; }
-.skip-link:focus { transform: translateY(0); }
-.mobile-navigation { position: fixed; inset: 0 0 0 auto; margin: 0; width: min(90vw, 24rem); height: 100dvh; max-height: none; max-width: none; padding: 0; border: 0; background: #112240; color: #ccd6f6; overflow-y: auto; }
-.mobile-navigation::backdrop { background: rgb(0 0 0 / .65); }
+:where(a, button, summary):focus-visible {
+  outline: 3px solid #64ffda;
+  outline-offset: 4px;
+}
+.career-page :where(a, button):focus-visible {
+  outline-color: #08786c;
+}
+.skip-link {
+  position: fixed;
+  top: 0.5rem;
+  left: 0.5rem;
+  z-index: 100;
+  padding: 0.75rem 1rem;
+  background: #64ffda;
+  color: #0a192f;
+  transform: translateY(-200%);
+  border-radius: 0.5rem;
+}
+.skip-link:focus {
+  transform: translateY(0);
+}
+.mobile-navigation {
+  position: fixed;
+  inset: 0 0 0 auto;
+  margin: 0;
+  width: min(90vw, 24rem);
+  height: 100dvh;
+  max-height: none;
+  max-width: none;
+  padding: 0;
+  border: 0;
+  background: #112240;
+  color: #ccd6f6;
+  overflow-y: auto;
+}
+.mobile-navigation::backdrop {
+  background: rgb(0 0 0 / 0.65);
+}
+/*
+ * Scroll reveal without JavaScript: content is always visible in the pre-rendered HTML.
+ * Browsers with scroll-driven animations fade sections in as they enter the viewport;
+ * others (and reduced-motion users) simply show them.
+ */
+@keyframes reveal-up {
+  from {
+    opacity: 0;
+    transform: translateY(1.5rem);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .reveal {
+      animation: reveal-up linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 60%;
+    }
+  }
+}
 @media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  *, *::before, *::after { animation: none !important; transition: none !important; }
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
 }

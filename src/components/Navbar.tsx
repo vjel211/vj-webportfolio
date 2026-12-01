@@ -11,7 +11,9 @@ const Navbar = () => {
 
   useEffect(() => {
     const desktop = window.matchMedia('(min-width: 1280px)');
-    const closeOnDesktop = () => { if (desktop.matches) setOpen(false); };
+    const closeOnDesktop = () => {
+      if (desktop.matches) setOpen(false);
+    };
     desktop.addEventListener('change', closeOnDesktop);
     return () => desktop.removeEventListener('change', closeOnDesktop);
   }, []);
@@ -36,40 +38,81 @@ const Navbar = () => {
 
   return (
     <>
-      <nav aria-label="Main navigation" className="site-nav fixed inset-x-0 top-0 z-50 bg-primary/95 backdrop-blur-md border-b border-white/10">
-        <div className="max-w-7xl mx-auto px-4 sm:px-8 h-20 flex items-center justify-between gap-4">
+      <nav
+        aria-label="Main navigation"
+        className="site-nav fixed inset-x-0 top-0 z-50 bg-primary/95 border-b border-white/10"
+      >
+        <div className="container-page h-20 flex items-center justify-between gap-4">
           <Logo />
           <div className="hidden xl:flex items-center gap-1">
             {navLinks.map(({ id, link }) => (
-              <Link key={id} to={`/#${link}`} className="nav-link rounded-lg hover:bg-white/5">{link}</Link>
+              <Link key={id} to={`/#${link}`} className="nav-link rounded-lg hover:bg-white/5">
+                {link}
+              </Link>
             ))}
-            <Link to={personalInfo.resumePath} className="btn btn-primary ml-3">Resume</Link>
+            <Link to={personalInfo.resumePath} className="btn btn-primary ml-3">
+              Resume
+            </Link>
           </div>
-          <button ref={trigger} type="button" className="xl:hidden p-3 rounded-lg border border-white/20 text-secondary"
-            aria-label="Open navigation" aria-expanded={open} aria-controls="mobile-navigation" aria-haspopup="dialog"
-            onClick={() => setOpen(true)}>
+          <button
+            ref={trigger}
+            type="button"
+            className="xl:hidden p-3 rounded-lg border border-white/20 text-secondary"
+            aria-label="Open navigation"
+            aria-expanded={open}
+            aria-controls="mobile-navigation"
+            aria-haspopup="dialog"
+            onClick={() => setOpen(true)}
+          >
             <Bars3Icon className="w-6 h-6" aria-hidden="true" />
           </button>
         </div>
       </nav>
-      <dialog ref={dialog} id="mobile-navigation" aria-labelledby="navigation-title" className="mobile-navigation"
-        onCancel={() => setOpen(false)} onClose={() => setOpen(false)}
-        onClick={event => { if (event.target === event.currentTarget) setOpen(false); }}>
+      <dialog
+        ref={dialog}
+        id="mobile-navigation"
+        aria-labelledby="navigation-title"
+        className="mobile-navigation"
+        onCancel={() => setOpen(false)}
+        onClose={() => setOpen(false)}
+        onClick={event => {
+          if (event.target === event.currentTarget) setOpen(false);
+        }}
+      >
         <div className="min-h-full p-6 flex flex-col" onClick={event => event.stopPropagation()}>
           <div className="flex items-center justify-between gap-4 mb-6">
-            <h2 id="navigation-title" className="text-xl font-bold text-textPrimary">Navigation</h2>
-            <button type="button" autoFocus aria-label="Close navigation" className="p-3 text-secondary rounded-lg border border-white/20" onClick={() => setOpen(false)}>
+            <h2 id="navigation-title" className="text-xl font-bold text-textPrimary">
+              Navigation
+            </h2>
+            <button
+              type="button"
+              autoFocus
+              aria-label="Close navigation"
+              className="p-3 text-secondary rounded-lg border border-white/20"
+              onClick={() => setOpen(false)}
+            >
               <XMarkIcon className="w-6 h-6" aria-hidden="true" />
             </button>
           </div>
           <nav aria-label="Mobile navigation" className="flex flex-col gap-1">
             {navLinks.map(({ id, link }) => (
-              <Link key={id} to={`/#${link}`} onClick={() => setOpen(false)} className="capitalize rounded-lg px-4 py-3 text-textPrimary hover:bg-white/10">{link}</Link>
+              <Link
+                key={id}
+                to={`/#${link}`}
+                onClick={() => setOpen(false)}
+                className="capitalize rounded-lg px-4 py-3 text-textPrimary hover:bg-white/10"
+              >
+                {link}
+              </Link>
             ))}
           </nav>
           <div className="mt-6 pt-6 border-t border-white/10 flex flex-col gap-3">
-            <Link to={personalInfo.resumePath} onClick={() => setOpen(false)} className="btn btn-primary">View resume</Link>
-            <Link to={personalInfo.cvPath} onClick={() => setOpen(false)} className="btn">View full CV</Link>
+            <Link to={personalInfo.resumePath} onClick={() => setOpen(false)} className="btn btn-primary">
+              View resume
+            </Link>
+            <Link to={personalInfo.cvPath} onClick={() => setOpen(false)} className="btn">
+              View full CV
+            </Link>
           </div>
         </div>
       </dialog>
