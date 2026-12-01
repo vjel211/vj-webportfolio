@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://vj-webportfolio.web.app/sitemap.xml
+Sitemap: https://vonjoefrey.com/sitemap.xml

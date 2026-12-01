@@ -28,7 +28,7 @@ Print both document routes using the toolbar. Choose A4, default scale, and disa
 
 Edit `src/constants/index.ts` for professional content. Experience summaries are explicit `resumeBullets`, not position-based slices. Keep role dates, project status, and education current. Do not add performance figures without supporting evidence. Project cards currently describe known scope; public case-study evidence has not been supplied.
 
-Site origin is currently `https://vj-webportfolio.web.app`. If changing domain, update `index.html`, `public/robots.txt`, `public/sitemap.xml`, `src/seo.ts`, and `scripts/og-image.html` together. Page titles and descriptions live in `src/seo.ts`; certifications in `src/constants/index.ts` also feed the structured data. No environment variables are required. Public browser code must never contain private credentials.
+Site origin is `https://vonjoefrey.com` (registered at Cloudflare; the Firebase default `https://vj-webportfolio.web.app` still serves the same site, and canonical tags point to the .com). If changing domain, update `index.html`, `public/robots.txt`, `public/sitemap.xml`, `src/seo.ts`, and `scripts/og-image.html` together. Page titles and descriptions live in `src/seo.ts`; certifications in `src/constants/index.ts` also feed the structured data. No environment variables are required. Public browser code must never contain private credentials.
 
 ## Share image
 

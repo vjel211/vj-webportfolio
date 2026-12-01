@@ -58,7 +58,7 @@ const Footer: React.FC = () => {
 
                 <div className="pt-8 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-6">
                     <p className="text-textSecondary text-xs font-mono">
-                        © {new Date().getFullYear()} Von Joefrey Orpia. Built with React & Tailwind.
+                        © {new Date().getFullYear()} Von Joefrey Orpia (VJ Orpia). Built with React & Tailwind.
                     </p>
                     <div className="flex items-center gap-2">
                         <span className="relative flex h-2 w-2">

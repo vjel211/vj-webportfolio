@@ -1,6 +1,6 @@
 import { certifications, personalInfo, skillCategories } from './constants';
 
-export const SITE_ORIGIN = 'https://vj-webportfolio.web.app';
+export const SITE_ORIGIN = 'https://vonjoefrey.com';
 
 export interface PageMeta {
   title: string;
@@ -37,7 +37,7 @@ export const personJsonLd = () => ({
   '@context': 'https://schema.org',
   '@type': 'Person',
   name: personalInfo.name,
-  alternateName: 'Von Orpia',
+  alternateName: ['Von Orpia', 'Von Joefrey', 'VJ Orpia'],
   jobTitle: 'Application Support Engineer',
   url: `${SITE_ORIGIN}/`,
   image: `${SITE_ORIGIN}/og-image.jpg`,
