@@ -1,0 +1,79 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+
+  html,
+  body {
+    @apply w-full m-0 p-0;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 100px;
+  }
+
+  body {
+    @apply bg-primary text-textPrimary font-sans antialiased relative selection:bg-secondary/30 selection:text-textPrimary;
+  }
+}
+
+@layer components {
+  .section-title {
+    @apply text-3xl md:text-4xl font-bold mb-8 text-textPrimary font-mono relative inline-block tracking-tight;
+  }
+
+  .section-title::after {
+    content: '';
+    @apply block w-full h-1 bg-gradient-to-r from-secondary to-purple-500 mt-2 rounded-full;
+  }
+
+  .nav-link {
+    @apply inline-block px-3 py-2 text-textSecondary hover:text-secondary transition-all duration-300 relative text-xs tracking-wider uppercase font-mono;
+  }
+
+  .btn {
+    @apply px-6 py-3 border-2 border-secondary text-secondary hover:text-primary transition-all duration-300 rounded-lg font-mono text-sm tracking-wider relative hover:bg-secondary/90 transform hover:-translate-y-1 shadow-lg hover:shadow-secondary/20 flex items-center justify-center gap-2;
+  }
+
+  .btn-primary {
+    @apply bg-secondary text-primary border-secondary hover:bg-secondary/80 hover:border-secondary/80;
+  }
+
+  .gradient-text {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-textPrimary via-secondary to-purple-400;
+  }
+
+  .card-hover {
+    @apply transition-all duration-500 hover:scale-[1.02] hover:shadow-2xl hover:shadow-secondary/20 hover:border-secondary/30;
+  }
+
+
+  .glass-card {
+    @apply relative overflow-hidden rounded-2xl border border-white/10 shadow-2xl transition-all duration-500;
+    background: linear-gradient(135deg,
+        rgba(255, 255, 255, 0.08) 0%,
+        rgba(255, 255, 255, 0.03) 100%);
+    backdrop-filter: blur(24px);
+  }
+
+  /* Premium Glass Shine */
+  .glass-card::after {
+    content: "";
+    @apply absolute inset-0 pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-700;
+    background: radial-gradient(circle at 50% -50%, rgba(100, 255, 218, 0.15) 0%, transparent 70%);
+  }
+}
+
+
+:where(a, button, summary):focus-visible { outline: 3px solid #64ffda; outline-offset: 4px; }
+.career-page :where(a, button):focus-visible { outline-color: #08786c; }
+.skip-link { position: fixed; top: .5rem; left: .5rem; z-index: 100; padding: .75rem 1rem; background: #64ffda; color: #0a192f; transform: translateY(-200%); border-radius: .5rem; }
+.skip-link:focus { transform: translateY(0); }
+.mobile-navigation { position: fixed; inset: 0 0 0 auto; margin: 0; width: min(90vw, 24rem); height: 100dvh; max-height: none; max-width: none; padding: 0; border: 0; background: #112240; color: #ccd6f6; overflow-y: auto; }
+.mobile-navigation::backdrop { background: rgb(0 0 0 / .65); }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
