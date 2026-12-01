@@ -34,3 +34,6 @@ test-results
 
 # Firebase CLI deploy cache
 .firebase/
+
+# Local Python env for scripts/subset-font.sh
+.fontenv/

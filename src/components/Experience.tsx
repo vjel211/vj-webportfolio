@@ -1,82 +1,99 @@
 import { formatPeriod } from '../utils/dates';
 import { experiences } from '../constants';
-import TechGridBackground from './TechGridBackground';
+import SectionHeader from './SectionHeader';
+
+// Roles from 2022 onward get full cards; earlier ones are summarised in a compact list.
+const recent = experiences.filter(exp => exp.startDate >= '2022');
+const earlier = experiences.filter(exp => exp.startDate < '2022');
+const earliestYear = earlier.length ? Math.min(...earlier.map(exp => Number(exp.startDate.slice(0, 4)))) : undefined;
+const latestEarlierYear = earlier.length
+  ? Math.max(...earlier.map(exp => Number((exp.endDate ?? exp.startDate).slice(0, 4))))
+  : undefined;
 
 const Experience = () => (
-  <section
-    id="experience"
-    tabIndex={-1}
-    aria-labelledby="experience-heading"
-    className="relative overflow-hidden bg-primary py-16 sm:py-20"
-  >
-    <TechGridBackground />
+  <section id="experience" tabIndex={-1} aria-labelledby="experience-heading" className="bg-tertiary py-16 sm:py-20">
+    <div className="container-page">
+      <SectionHeader
+        id="experience-heading"
+        eyebrow="03 · Experience"
+        title="Professional experience"
+        intro="From ATM field service to enterprise cloud platform support."
+      />
 
-    <div className="container-page relative z-10">
-      <div className="reveal mb-12 text-center">
-        <h2 id="experience-heading" className="section-title">
-          Professional Experience
-        </h2>
-        <p className="mx-auto mt-4 max-w-2xl text-textSecondary">
-          A journey through enterprise IT support and cloud platform specialization
-        </p>
-      </div>
+      <div className="space-y-6">
+        {recent.map(exp => (
+          <article key={`${exp.company}-${exp.position}`} className="card reveal p-6 sm:p-8">
+            <div className="flex flex-col gap-2 md:flex-row md:items-start md:justify-between">
+              <div>
+                <h3 className="text-xl font-semibold text-textPrimary">{exp.position}</h3>
+                <p className="mt-1 font-medium text-secondary">{exp.company}</p>
+              </div>
+              <div className="text-sm text-textSecondary md:text-right">
+                <p className="font-mono">{formatPeriod(exp.startDate, exp.endDate)}</p>
+                <p className="mt-1">{exp.location}</p>
+              </div>
+            </div>
 
-      <div className="relative mt-8">
-        <div
-          aria-hidden="true"
-          className="absolute bottom-0 left-6 top-0 hidden w-0.5 bg-gradient-to-b from-secondary via-secondary/50 to-transparent md:block"
-        />
+            <ul className="mt-5 space-y-2">
+              {exp.resumeBullets.map(item => (
+                <li key={item} className="flex gap-3 leading-relaxed text-textSecondary">
+                  <span aria-hidden="true" className="text-secondary">
+                    ▹
+                  </span>
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
 
-        <div className="space-y-8 md:pl-12">
-          {experiences.map(exp => (
-            <article key={`${exp.company}-${exp.position}`} className="reveal relative">
-              <div
-                aria-hidden="true"
-                className="absolute -left-12 top-8 z-10 hidden h-4 w-4 rounded-full border-4 border-primary bg-secondary shadow-lg shadow-secondary/50 md:block"
-              />
-
-              <div className="glass-card card-hover group relative overflow-hidden rounded-lg border-l-4 border-secondary/30 p-6 hover:border-secondary">
-                <div className="mb-4 flex flex-col gap-3 md:flex-row md:items-start md:justify-between">
-                  <div>
-                    <h3 className="gradient-text mb-1 text-xl font-bold">{exp.position}</h3>
-                    <p className="mb-2 text-lg font-semibold text-secondary">{exp.company}</p>
-                  </div>
-                  <div className="flex flex-col items-start gap-1 md:items-end">
-                    <span className="rounded-full border border-secondary/20 bg-secondary/10 px-3 py-1 font-mono text-sm text-textSecondary">
-                      {formatPeriod(exp.startDate, exp.endDate)}
-                    </span>
-                    <span className="text-sm text-textSecondary">{exp.location}</span>
-                  </div>
-                </div>
-
-                <ul className="mt-4 list-none space-y-2.5">
-                  {exp.responsibilities.map(resp => (
-                    <li key={resp} className="flex items-start gap-3 text-textSecondary">
-                      <span aria-hidden="true" className="mt-1 flex-shrink-0 text-secondary">
-                        ▹
-                      </span>
-                      <span className="flex-1 leading-relaxed">{resp}</span>
-                    </li>
+            {exp.responsibilities.length > exp.resumeBullets.length && (
+              <details className="group mt-4">
+                <summary className="cursor-pointer text-sm text-secondary hover:underline">
+                  Full responsibilities<span className="sr-only"> at {exp.company}</span>
+                </summary>
+                <ul className="mt-3 list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-textSecondary">
+                  {exp.responsibilities.map(item => (
+                    <li key={item}>{item}</li>
                   ))}
                 </ul>
+              </details>
+            )}
 
-                {exp.techStack.length > 0 && (
-                  <div className="mt-6 flex flex-wrap gap-2 border-t border-secondary/10 pt-4">
-                    {exp.techStack.map(tech => (
-                      <span
-                        key={tech}
-                        className="rounded border border-secondary/10 bg-secondary/5 px-2 py-0.5 font-mono text-xs text-secondary"
-                      >
-                        {tech}
-                      </span>
-                    ))}
-                  </div>
-                )}
-              </div>
-            </article>
-          ))}
-        </div>
+            <ul aria-label="Tools" className="mt-6 flex flex-wrap gap-2 border-t border-white/10 pt-5">
+              {exp.techStack.map(tech => (
+                <li key={tech} className="chip">
+                  {tech}
+                </li>
+              ))}
+            </ul>
+          </article>
+        ))}
       </div>
+
+      {earlier.length > 0 && (
+        <div className="reveal mt-10">
+          <h3 className="text-sm font-semibold uppercase tracking-widest text-textSecondary">
+            Earlier roles ({earliestYear}–{latestEarlierYear})
+          </h3>
+          <ul className="mt-4 divide-y divide-white/10 border-y border-white/10">
+            {earlier.map(exp => (
+              <li
+                key={`${exp.company}-${exp.position}`}
+                className="flex flex-col gap-1 py-4 md:flex-row md:justify-between md:gap-6"
+              >
+                <div>
+                  <p className="font-medium text-textPrimary">
+                    {exp.position} · <span className="text-secondary">{exp.company}</span>
+                  </p>
+                  <p className="mt-1 text-sm text-textSecondary">{exp.resumeBullets[0]}</p>
+                </div>
+                <p className="shrink-0 font-mono text-sm text-textSecondary">
+                  {formatPeriod(exp.startDate, exp.endDate)}
+                </p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
     </div>
   </section>
 );

@@ -5,9 +5,8 @@ import Hero from './components/Hero';
 import About from './components/About';
 import Experience from './components/Experience';
 import Skills from './components/Skills';
-import Education from './components/Education';
 import Projects from './components/Projects';
-import Achievements from './components/Achievements';
+import Certifications from './components/Certifications';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
 import RouteEffects from './components/RouteEffects';
@@ -20,12 +19,11 @@ const Portfolio = () => (
     <Navbar />
     <main id="main-content" tabIndex={-1}>
       <Hero />
+      <Certifications />
       <Projects />
-      <About />
       <Experience />
       <Skills />
-      <Achievements />
-      <Education />
+      <About />
       <Contact />
     </main>
     <Footer />

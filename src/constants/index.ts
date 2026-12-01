@@ -1,7 +1,8 @@
 // ─── TypeScript Interfaces ────────────────────────────────────────────────────
 
-/** Icons available for project cards (rendered by components/GlassIcon). */
-export type ProjectIcon = 'ai' | 'dashboard';
+/** Names of the site's icons (Heroicons, mapped in components/Icon). */
+export type IconName =
+  'agent' | 'ai' | 'award' | 'badge' | 'cloud' | 'code' | 'dashboard' | 'education' | 'platform' | 'support';
 
 export interface PersonalInfo {
   name: string;
@@ -30,7 +31,7 @@ export interface ExperienceItem {
 
 export interface SkillCategory {
   title: string;
-  icon: string;
+  icon: IconName;
   skills: string[];
   resumeSkills: string[];
 }
@@ -40,13 +41,14 @@ export interface EducationItem {
   institution: string;
   period: string;
   status: string;
-  icon: string;
 }
 
 export interface CertificationItem {
   name: string;
   level: string;
   issuer?: string;
+  /** Public verification page (e.g. Credly); shown as a "Verify" link when present. */
+  url?: string;
 }
 
 export interface NavLink {
@@ -55,7 +57,6 @@ export interface NavLink {
 }
 
 export interface AchievementItem {
-  icon: string;
   title: string;
   event: string;
   place: string;
@@ -64,7 +65,7 @@ export interface AchievementItem {
 }
 
 export interface ProjectItem {
-  icon: ProjectIcon;
+  icon: IconName;
   title: string;
   description: string;
   highlights: string[];
@@ -79,7 +80,7 @@ export interface ProjectItem {
 
 export const personalInfo: PersonalInfo = {
   name: 'Von Joefrey Orpia',
-  title: 'Application Support Engineer | GCP & Automation',
+  title: 'Application Support Engineer · Google Cloud',
   email: 'orpiavonjoefrey@gmail.com',
   phone: '+63 917 167 1595',
   location: 'Taguig City, Philippines',
@@ -185,7 +186,7 @@ export const skillCategories: SkillCategory[] = [
   {
     title: 'Google Cloud Platform',
     resumeSkills: ['Billing & usage analysis', 'IAM', 'Cloud Monitoring & Logging'],
-    icon: '☁️',
+    icon: 'cloud',
     skills: [
       'Billing Support & Usage Analysis',
       'IAM (Identity & Access Management)',
@@ -203,7 +204,7 @@ export const skillCategories: SkillCategory[] = [
       'Gemini Enterprise deployment',
       'Data stores & connectors',
     ],
-    icon: '🤖',
+    icon: 'agent',
     skills: [
       'Agent Development Kit (ADK)',
       'AI Agent Development',
@@ -218,7 +219,7 @@ export const skillCategories: SkillCategory[] = [
   {
     title: 'Technical Support',
     resumeSkills: ['Incident management', 'Root cause analysis', 'SLA-driven operations'],
-    icon: '🛠️',
+    icon: 'support',
     skills: [
       'E-commerce Technical Support',
       'Network & System Troubleshooting',
@@ -231,7 +232,7 @@ export const skillCategories: SkillCategory[] = [
   {
     title: 'Platforms / Systems',
     resumeSkills: ['Meta Commerce', 'Shopify', 'ATM systems', 'ITSM'],
-    icon: '🔋',
+    icon: 'platform',
     skills: [
       'Meta Commerce (Shops, Catalog, Dynamic Ads)',
       'Shopify Integration',
@@ -244,7 +245,7 @@ export const skillCategories: SkillCategory[] = [
   {
     title: 'Development & Automation',
     resumeSkills: ['React', 'Firebase', 'Node.js', 'Apps Script', 'Gemini API'],
-    icon: '🎯',
+    icon: 'code',
     skills: ['React & Tailwind CSS', 'Firebase & Node.js', 'Google Apps Script', 'Gemini API Integrations'],
   },
 ];
@@ -255,7 +256,6 @@ export const education: EducationItem[] = [
     institution: 'AMA University',
     period: 'Aug 2025 - Present',
     status: 'In Progress',
-    icon: '🎓',
   },
 ];
 
@@ -283,7 +283,6 @@ export const certifications: CertificationItem[] = [
 
 export const achievements: AchievementItem[] = [
   {
-    icon: '🏆',
     title: '4th Place Winner',
     event: 'Google X Accenture AI (Agenticon) Hackathon',
     place: 'Philippines',
@@ -331,12 +330,9 @@ export const projects: ProjectItem[] = [
 ];
 
 export const navLinks: NavLink[] = [
-  { id: 1, link: 'home' },
-  { id: 4, link: 'projects' },
-  { id: 2, link: 'about' },
+  { id: 1, link: 'certifications' },
+  { id: 2, link: 'projects' },
   { id: 3, link: 'experience' },
-  { id: 5, link: 'skills' },
-  { id: 8, link: 'achievements' },
-  { id: 6, link: 'education' },
-  { id: 7, link: 'contact' },
+  { id: 4, link: 'about' },
+  { id: 5, link: 'contact' },
 ];

@@ -36,6 +36,12 @@ for (const [url, file] of [
     !/opacity:\s*0/.test(doc.getElementById('root')?.innerHTML ?? ''),
     `${file}: content is hidden until JavaScript runs`,
   );
+  check(doc.querySelector('head > style'), `${file}: main CSS should be inlined in <head>`);
+  check(
+    ![...doc.querySelectorAll('link[rel="stylesheet"]')].some(link => /\/assets\/index-/.test(link.href)),
+    `${file}: links the main stylesheet even though it is inlined`,
+  );
+  check(doc.querySelector('link[rel="preload"][as="font"]'), `${file}: font preload missing`);
   const ld = doc.querySelector('script[type="application/ld+json"]');
   try {
     const graph = JSON.parse(ld?.textContent ?? '')['@graph'];

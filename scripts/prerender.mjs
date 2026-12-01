@@ -10,7 +10,9 @@ const { render, metaFor, structuredData, SITE_ORIGIN } = await import(
   pathToFileURL(path.join(root, 'dist-ssr', 'entry-server.js')).href
 );
 
-const template = fs.readFileSync(path.join(dist, 'index.html'), 'utf8');
+// Vite's original output, kept to know which assets every page already loads; `template` is the edited copy.
+const viteHtml = fs.readFileSync(path.join(dist, 'index.html'), 'utf8');
+let template = viteHtml;
 const manifest = JSON.parse(fs.readFileSync(path.join(dist, '.vite', 'manifest.json'), 'utf8'));
 const buildDate = new Date().toISOString().slice(0, 10);
 
@@ -66,13 +68,24 @@ function lazyAssets(key, seen = new Set()) {
   return result;
 }
 
-// Preload the Latin subset of the self-hosted variable font, which every page uses for its first paint.
-const fontFile = fs
-  .readdirSync(path.join(dist, 'assets'))
-  .find(file => /^inter-latin-wght-normal.*\.woff2$/.test(file));
-const fontPreload = fontFile
-  ? `  <link rel="preload" href="/assets/${fontFile}" as="font" type="font/woff2" crossorigin />\n`
-  : '';
+// Preload the self-hosted font subset, which every page uses for its first paint.
+const fontFile = fs.readdirSync(path.join(dist, 'assets')).find(file => /^inter-latin-subset.*\.woff2$/.test(file));
+if (!fontFile) throw new Error('prerender: font subset not found in dist/assets');
+const fontPreload = `<link rel="preload" href="/assets/${fontFile}" as="font" type="font/woff2" crossorigin />`;
+
+// Inline the main stylesheet (~5 kB compressed) so the first paint needs no extra round trip, then preload the font
+// and give the module script low priority: nothing in the first paint needs JavaScript.
+const stylesheetTag = template.match(/<link\b[^>]*rel="stylesheet"[^>]*href="\/(assets\/index-[^"]+\.css)"[^>]*>/);
+if (!stylesheetTag) throw new Error('prerender: main stylesheet <link> not found in index.html');
+const mainCss = fs.readFileSync(path.join(dist, stylesheetTag[1]), 'utf8').replace(/<\/style/gi, '<\\/style');
+const moduleScript = template.match(/<script\b[^>]*type="module"[^>]*>/);
+if (!moduleScript) throw new Error('prerender: module <script> not found in index.html');
+template = template
+  .replace(stylesheetTag[0], () => `<style>${mainCss}</style>`)
+  .replace(
+    moduleScript[0],
+    () => `${fontPreload}\n    ${moduleScript[0].replace('<script', '<script fetchpriority="low"')}`,
+  );
 
 for (const page of pages) {
   const meta = metaFor(page.notFound ? '/__not-found__' : page.url);
@@ -88,7 +101,7 @@ for (const page of pages) {
   html = setAttr(html, 'meta', 'property', 'og:description', 'content', meta.description);
   html = setAttr(html, 'meta', 'name', 'twitter:description', 'content', meta.description);
 
-  let head = fontPreload;
+  let head = '';
   if (page.notFound) {
     html = removeTag(html, 'link', 'rel', 'canonical');
     html = removeTag(html, 'meta', 'property', 'og:url');
@@ -98,11 +111,17 @@ for (const page of pages) {
     html = setAttr(html, 'link', 'rel', 'canonical', 'href', canonical);
     html = setAttr(html, 'meta', 'property', 'og:url', 'content', canonical);
     html = setAttr(html, 'meta', 'name', 'twitter:url', 'content', canonical);
-    const jsonLd = JSON.stringify(structuredData(page.url)).replace(/</g, '\\u003c');
+    if (page.url === '/') {
+      // The homepage is a personal profile; Open Graph has a dedicated type for that.
+      html = setAttr(html, 'meta', 'property', 'og:type', 'content', 'profile');
+      head += '  <meta property="profile:first_name" content="Von Joefrey" />\n';
+      head += '  <meta property="profile:last_name" content="Orpia" />\n';
+    }
+    const jsonLd = JSON.stringify(structuredData(page.url, buildDate)).replace(/</g, '\\u003c');
     head += `  <script type="application/ld+json">${jsonLd}</script>\n`;
   }
   if (page.lazyEntry) {
-    const notInTemplate = file => !template.includes(`/${file}`);
+    const notInTemplate = file => !viteHtml.includes(`/${file}`);
     const { css, js } = lazyAssets(page.lazyEntry);
     head += [...new Set(css)]
       .filter(notInTemplate)

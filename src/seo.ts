@@ -1,4 +1,4 @@
-import { certifications, education, experiences, personalInfo, skillCategories } from './constants';
+import { certifications, education, experiences, personalInfo } from './constants';
 
 export const SITE_ORIGIN = 'https://vonjoefrey.com';
 
@@ -8,7 +8,7 @@ export interface PageMeta {
 }
 
 const homeDescription =
-  'Portfolio of Von Joefrey Orpia, an application support engineer working in IT since 2015, focused on Google Cloud Platform (GCP) support and Google Cloud certified in Gemini Enterprise agent development and deployment.';
+  'Von Joefrey Orpia (Von Orpia), application support engineer in the Philippines, Google Cloud certified in Gemini Enterprise agent development and deployment.';
 
 export const routeMeta: Record<string, PageMeta> = {
   '/': {
@@ -16,12 +16,12 @@ export const routeMeta: Record<string, PageMeta> = {
     description: homeDescription,
   },
   '/resume': {
-    title: 'Resume | Von Joefrey Orpia',
+    title: 'Von Joefrey Orpia Resume | Application Support Engineer (GCP)',
     description:
       'Concise resume of Von Joefrey Orpia: application support, GCP billing and access, and Gemini Enterprise agent development and deployment.',
   },
   '/cv': {
-    title: 'Curriculum Vitae | Von Joefrey Orpia',
+    title: 'Von Joefrey Orpia CV | Application Support, GCP & Gemini Enterprise',
     description:
       'Full curriculum vitae of Von Joefrey Orpia, covering enterprise application support, GCP, e-commerce platform support, and ATM systems since 2015.',
   },
@@ -46,7 +46,10 @@ const person = {
   '@type': 'Person',
   '@id': personId,
   name: personalInfo.name,
+  givenName: 'Von Joefrey',
+  familyName: 'Orpia',
   alternateName: ['Von Orpia', 'Von Joefrey', 'VJ Orpia'],
+  description: homeDescription,
   jobTitle: 'Application Support Engineer',
   url: `${SITE_ORIGIN}/`,
   image: `${SITE_ORIGIN}/og-image.jpg`,
@@ -56,14 +59,22 @@ const person = {
   affiliation: education.map(item => ({ '@type': 'CollegeOrUniversity', name: item.institution })),
   knowsAbout: [
     'Google Cloud Platform',
-    ...(skillCategories.find(c => c.title.startsWith('AI Agents'))?.resumeSkills ?? []),
+    'Google Cloud Billing',
+    'Identity and Access Management (IAM)',
+    'Application support',
+    'Gemini Enterprise',
+    'Agent Development Kit (ADK)',
+    'Model Context Protocol (MCP)',
+    'Agent2Agent (A2A) protocol',
   ],
   hasCredential: certifications
     .filter(c => c.issuer === 'Google Cloud')
     .map(c => ({
       '@type': 'EducationalOccupationalCredential',
       name: `${c.issuer} ${c.level.replace(/ \(.*\)$/, '')}: ${c.name}`,
+      credentialCategory: 'certification',
       recognizedBy: { '@type': 'Organization', name: c.issuer },
+      ...(c.url && { url: c.url }),
     })),
 };
 
@@ -80,8 +91,9 @@ const website = {
 /**
  * schema.org graph for a page: the site, the person, and the page itself
  * (a ProfilePage for the homepage, a WebPage about the person for the documents).
+ * `dateModified` is the build date, passed in by scripts/prerender.mjs.
  */
-export const structuredData = (pathname: string) => {
+export const structuredData = (pathname: string, dateModified?: string) => {
   const url = `${SITE_ORIGIN}${pathname}`;
   const meta = metaFor(pathname);
   const page = {
@@ -91,6 +103,7 @@ export const structuredData = (pathname: string) => {
     name: meta.title,
     description: meta.description,
     isPartOf: { '@id': websiteId },
+    ...(dateModified && { dateModified }),
     ...(pathname === '/' ? { mainEntity: { '@id': personId } } : { about: { '@id': personId } }),
     inLanguage: 'en',
   };

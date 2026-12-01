@@ -1,3 +1,13 @@
+/* Self-hosted Inter variable font, subset to the characters the site uses (see scripts/subset-font.sh). */
+@font-face {
+  font-family: 'Inter Variable';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('./assets/fonts/inter-latin-subset.woff2') format('woff2-variations');
+  unicode-range: U+0020-007E, U+00A0-00FF, U+2013-2014, U+2018-201D, U+2022, U+2026;
+}
+
 /* Metric-matched fallback so text doesn't shift when Inter finishes loading. */
 @font-face {
   font-family: 'Inter Fallback';
@@ -29,29 +39,26 @@
 }
 
 @layer components {
+  /* Section headings: left-aligned, with a small mono label (.eyebrow) above. */
   .section-title {
-    @apply text-3xl md:text-4xl font-bold mb-8 text-textPrimary font-mono relative inline-block tracking-tight;
+    @apply text-3xl font-bold tracking-tight text-textPrimary md:text-4xl;
   }
 
-  .section-title::after {
-    content: '';
-    @apply block w-full h-1 bg-gradient-to-r from-secondary to-purple-500 mt-2 rounded-full;
+  .eyebrow {
+    @apply mb-3 font-mono text-xs uppercase tracking-widest text-secondary;
   }
 
   .nav-link {
-    @apply inline-block px-3 py-2 text-textSecondary hover:text-secondary transition-all duration-300 relative text-xs tracking-wider uppercase font-mono;
+    @apply inline-block rounded-lg px-3 py-2 text-sm text-textSecondary transition-colors hover:bg-white/5 hover:text-secondary;
   }
 
+  /* Buttons stay put on hover (colour change only) and meet the 44px touch-target size. */
   .btn {
-    @apply px-6 py-3 border-2 border-secondary text-secondary hover:text-primary transition-all duration-300 rounded-lg font-mono text-sm tracking-wider relative hover:bg-secondary/90 transform hover:-translate-y-1 shadow-lg hover:shadow-secondary/20 flex items-center justify-center gap-2;
+    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border-2 border-secondary px-6 py-2.5 font-mono text-sm tracking-wide text-secondary transition-colors duration-200 hover:bg-secondary hover:text-primary;
   }
 
   .btn-primary {
-    @apply bg-secondary text-primary border-secondary hover:bg-secondary/80 hover:border-secondary/80;
-  }
-
-  .gradient-text {
-    @apply bg-clip-text text-transparent bg-gradient-to-r from-textPrimary via-secondary to-purple-400;
+    @apply bg-secondary text-primary hover:border-secondary/85 hover:bg-secondary/85;
   }
 
   /* One shared page width and gutter for every section. */
@@ -59,21 +66,17 @@
     @apply mx-auto w-full max-w-7xl px-6 sm:px-8;
   }
 
-  .card-hover {
-    @apply transition-[transform,box-shadow,border-color] duration-500 hover:scale-[1.02] hover:shadow-2xl hover:shadow-secondary/20 hover:border-secondary/30;
+  /* The one card style: flat surface, thin border, teal border on hover. */
+  .card {
+    @apply rounded-xl border border-white/10 bg-white/[0.03] transition-colors duration-200 hover:border-secondary/40;
   }
 
-  .glass-card {
-    @apply relative overflow-hidden rounded-2xl border border-white/10 shadow-2xl transition-[transform,box-shadow,border-color] duration-500;
-    /* No backdrop-filter: the sections behind are near-solid, so a blur cost repaint time without being visible. */
-    background: linear-gradient(135deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.03) 100%);
+  .chip {
+    @apply rounded-md border border-white/10 bg-primary/60 px-2.5 py-1 font-mono text-xs text-textSecondary;
   }
 
-  /* Premium Glass Shine */
-  .glass-card::after {
-    content: '';
-    @apply absolute inset-0 pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-700;
-    background: radial-gradient(circle at 50% -50%, rgba(100, 255, 218, 0.15) 0%, transparent 70%);
+  .text-link {
+    @apply text-textSecondary underline underline-offset-4 transition-colors hover:text-secondary;
   }
 }
 

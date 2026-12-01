@@ -28,6 +28,7 @@ const CareerDocument = ({ variant }: Props) => {
       </div>
       <main id="main-content" tabIndex={-1} className={`career-document ${variant}-document`}>
         <header className="document-header">
+          <p className="document-kind">{detailed ? 'Curriculum Vitae' : 'Resume'}</p>
           <h1>{personalInfo.name}</h1>
           <p className="document-role">{personalInfo.title}</p>
           <div className="document-contact">

@@ -46,6 +46,8 @@ sips -s format jpeg -s formatOptions 85 og.png --out public/og-image.jpg && rm o
 ## Architecture
 
 - Native links and a modal HTML dialog provide navigation and keyboard support.
+- Homepage sections: Hero, Certifications, Projects, Experience, Skills, About, Contact. Shared styles (`.card`, `.chip`, `.btn`, `.section-title`, `.eyebrow`) are in `src/index.css`; icons come from Heroicons via `src/components/Icon.tsx`.
+- Inter is self-hosted as a subset (`src/assets/fonts/inter-latin-subset.woff2`, regenerate with `scripts/subset-font.sh`). The main CSS is inlined into each pre-rendered page and the font is preloaded; `scripts/verify-dist.mjs` checks both.
 - Routes live in `src/AppRoutes.tsx`, shared by `BrowserRouter` (browser) and `StaticRouter` (pre-rendering).
 - Resume and CV are lazy-loaded and share `CareerDocument` plus scoped print styles.
 - Reduced-motion preferences apply to Framer Motion and CSS.

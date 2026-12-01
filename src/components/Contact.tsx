@@ -1,71 +1,43 @@
+import { Link } from 'react-router-dom';
 import { personalInfo } from '../constants';
-
-const linkClass = 'min-w-0 break-words transition-colors hover:text-secondary';
+import SectionHeader from './SectionHeader';
 
 const Contact = () => (
-  <section id="contact" tabIndex={-1} aria-labelledby="contact-heading" className="overflow-hidden py-16 sm:py-20">
-    <div className="container-page reveal text-center">
-      <div className="mb-12">
-        <h2 id="contact-heading" className="section-title">
-          Get In Touch
-        </h2>
-        <p className="mx-auto mt-4 max-w-2xl text-textSecondary">
-          I'm currently open to new opportunities and would love to hear from you. Whether you have a question or just
-          want to say hi, I'll try my best to get back to you!
-        </p>
+  <section id="contact" tabIndex={-1} aria-labelledby="contact-heading" className="bg-primary py-16 sm:py-24">
+    <div className="container-page">
+      <SectionHeader
+        id="contact-heading"
+        eyebrow="06 · Contact"
+        title="Hiring for cloud support or AI-agent roles?"
+        intro={`Email is the fastest way to reach me. I'm based in ${personalInfo.location} and open to new opportunities.`}
+      />
+
+      <div className="reveal flex flex-wrap items-center gap-4">
+        <a href={`mailto:${personalInfo.email}`} className="btn btn-primary">
+          Email me
+        </a>
+        <a href={personalInfo.linkedin} target="_blank" rel="noopener noreferrer" className="btn">
+          LinkedIn
+        </a>
+        <Link to={personalInfo.resumePath} className="btn">
+          View resume
+        </Link>
       </div>
 
-      <div className="mx-auto mt-8 grid max-w-2xl grid-cols-1 gap-8 md:grid-cols-2">
-        <div className="min-w-0 rounded-lg bg-tertiary p-5 sm:p-6">
-          <h3 className="mb-4 text-xl font-bold text-secondary">Contact Information</h3>
-          <ul className="space-y-4 text-left">
-            <li className="flex items-center text-textSecondary">
-              <span aria-hidden="true" className="mr-2 text-secondary">
-                📞
-              </span>
-              <a href={`tel:${personalInfo.phone.replace(/\s/g, '')}`} className={linkClass}>
-                {personalInfo.phone}
-              </a>
-            </li>
-            <li className="flex items-center text-textSecondary">
-              <span aria-hidden="true" className="mr-2 text-secondary">
-                ✉️
-              </span>
-              <a href={`mailto:${personalInfo.email}`} className={linkClass}>
-                {personalInfo.email}
-              </a>
-            </li>
-            <li className="flex items-center text-textSecondary">
-              <span aria-hidden="true" className="mr-2 text-secondary">
-                📍
-              </span>
-              {personalInfo.location}
-            </li>
-          </ul>
+      <dl className="reveal mt-10 grid max-w-2xl gap-6 border-t border-white/10 pt-6 sm:grid-cols-2">
+        <div>
+          <dt className="text-sm text-textSecondary">Email</dt>
+          <dd className="mt-1 break-all font-mono text-textPrimary">{personalInfo.email}</dd>
         </div>
-
-        <div className="min-w-0 rounded-lg bg-tertiary p-5 sm:p-6">
-          <h3 className="mb-4 text-xl font-bold text-secondary">Professional Profile</h3>
-          <ul className="space-y-4 text-left">
-            <li className="flex items-center text-textSecondary">
-              <span aria-hidden="true" className="mr-2 text-secondary">
-                💼
-              </span>
-              <a href={personalInfo.linkedin} target="_blank" rel="noopener noreferrer" className={linkClass}>
-                LinkedIn Profile
-              </a>
-            </li>
-            <li className="flex items-center text-textSecondary">
-              <span aria-hidden="true" className="mr-2 text-secondary">
-                💻
-              </span>
-              <a href={personalInfo.github} target="_blank" rel="noopener noreferrer" className={linkClass}>
-                GitHub Profile
-              </a>
-            </li>
-          </ul>
+        <div>
+          <dt className="text-sm text-textSecondary">Phone</dt>
+          <dd className="mt-1 font-mono text-textPrimary">
+            <a href={`tel:${personalInfo.phone.replace(/\s/g, '')}`} className="hover:text-secondary">
+              {personalInfo.phone}
+            </a>
+          </dd>
         </div>
-      </div>
+      </dl>
     </div>
   </section>
 );
