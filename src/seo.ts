@@ -69,6 +69,7 @@ const person = {
     'Agent Development Kit (ADK)',
     'Model Context Protocol (MCP)',
     'Agent2Agent (A2A) protocol',
+    'AI-assisted software development',
   ],
   hasCredential: certifications
     .filter(c => c.issuer === 'Google Cloud')

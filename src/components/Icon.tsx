@@ -6,6 +6,7 @@ import {
   CheckBadgeIcon,
   CloudIcon,
   CodeBracketIcon,
+  CommandLineIcon,
   CpuChipIcon,
   PresentationChartLineIcon,
   ServerStackIcon,
@@ -30,6 +31,7 @@ const icons: Record<IconName, typeof CloudIcon> = {
   platform: ServerStackIcon,
   support: WrenchScrewdriverIcon,
   survey: ClipboardDocumentCheckIcon,
+  terminal: CommandLineIcon,
 };
 
 interface IconProps {

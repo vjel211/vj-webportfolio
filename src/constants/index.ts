@@ -14,7 +14,8 @@ export type IconName =
   | 'escalation'
   | 'platform'
   | 'support'
-  | 'survey';
+  | 'survey'
+  | 'terminal';
 
 export interface PersonalInfo {
   name: string;
@@ -226,6 +227,19 @@ export const skillCategories: SkillCategory[] = [
       'Identity Provider Configuration',
       'Data Stores & Connectors',
       'Integrating Existing Agents',
+    ],
+  },
+  {
+    title: 'AI-Assisted Development',
+    resumeSkills: ['Claude', 'Antigravity', 'Codex', 'Gemini', 'Skills & subagents', 'AI CLI tools'],
+    icon: 'terminal',
+    skills: [
+      'Claude',
+      'Google Antigravity',
+      'OpenAI Codex',
+      'Gemini',
+      'Agent Skills & Subagents',
+      'AI Coding Tools in the CLI',
     ],
   },
   {
