@@ -23,7 +23,7 @@ jobs:
       - run: npm run check
       # Dependabot PRs get no repository secrets, so they can't deploy a preview; the check above still gates them.
       - if: ${{ github.event.pull_request.user.login != 'dependabot[bot]' }}
-        uses: FirebaseExtended/action-hosting-deploy@500ac625ca2dd40cbd15f7659af953801858032a # v0.11.0
+        uses: FirebaseExtended/action-hosting-deploy@29553fc0f0df023a63adbadd02d89f8e4011932a # v0.12.0
         with:
           repoToken: ${{ secrets.GITHUB_TOKEN }}
           firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_VJ_WEBPORTFOLIO }}
